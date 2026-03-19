@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>advDB04 - Localiza Texto em Objetos SQL Server</title>
+  <style>
+    body {
+      background-color: yellowgreen;
+      color: black;
+      font-family: Consolas, monospace;
+      padding: 20px;
+    }
+    h1 {
+      border-bottom: 2px solid black;
+      padding-bottom: 10px;
+    }
+    pre {
+      background-color: white;
+      padding: 15px;
+      border-radius: 5px;
+      overflow-x: auto;
+      color: black;
+    }
+    .check {
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>✅ advDB04 - Buscar Texto em Objetos SQL Server</h1>
+
+  <div class="check">✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅</div>
+
+  <pre>
+--------------------------------------------------
+# ✅ advDB04
+# ✅ Python 3.6 alterado: 2018/01/06 - SQL SERVER 2017
+# ✅ Objetivo: Localiza qualquer string dentro de objetos
+# ✅ Comandos: import pypyodbc.connect
+# ✅ -- Tipos válidos:
+# ✅   C  = Check Constraint
+# ✅   D  = Default
+# ✅   FN = Function
+# ✅   P  = Procedure
+# ✅   TR = Trigger
+# ✅   V  = View
+# ✅ Parâmetros: Texto a pesquisar, flag (C, D, FN, P, TR, V)   
+--------------------------------------------------
+  </pre>
+
+  <div class="check">✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅</div>
+
+  <h2>Resumo do Código</h2>
+  <pre><code>
+import pyodbc
+
+conn = pyodbc.connect('Driver={SQL Server};'
+                      'Server=WSRV11\\WSRV17;'
+                      'Database=xpydb;'
+                      'uid=sa;pwd=rsx45831')
+
+cur = conn.cursor()
+
+# Executa a procedure xprc_seek com os parâmetros (string, tipo)
+cur.execute("dbo.[xprc_seek] banco,p")
+
+row = cur.fetchone()
+while row:
+    print(row[0])
+    row = cur.fetchone()
+
+conn.commit()
+conn.close()
+  </code></pre>
+
+  <h2>Resultado Esperado</h2>
+  <pre>
+PROC_CLIENTES -- encontrado em procedure com 'banco'
+PROC_CONTAS   -- encontrado em procedure com 'banco'
+...
+  </pre>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>advDB02 - Executar View SQL Server</title>
+  <style>
+    body {
+      background-color: yellowgreen;
+      color: black;
+      font-family: Consolas, monospace;
+      padding: 20px;
+    }
+    h1 {
+      border-bottom: 2px solid black;
+      padding-bottom: 10px;
+    }
+    pre {
+      background-color: white;
+      padding: 15px;
+      border-radius: 5px;
+      overflow-x: auto;
+      color: black;
+    }
+    .check {
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>✅ advDB02 - Executando View no SQL Server</h1>
+
+  <div class="check">✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅</div>
+
+  <pre>
+--------------------------------------------------
+# ✅ advDB02
+# ✅ Python 3.6 alterado: 2018/05/31
+# ✅ Objetivo: Executando view V$_xpy_tb_objproc
+# ✅ Comandos: import pypyodbc, SQLCommand
+# ✅ Funções:  connection.cursor(), cursor.execute(SQLCommand),
+# ✅           cursor.fetchone(), connection.close()
+--------------------------------------------------
+  </pre>
+
+  <div class="check">✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅</div>
+
+  <h2>Resumo do Código</h2>
+  <pre><code>
+import pyodbc
+
+connection = pyodbc.connect('Driver={SQL Server};'
+                            'Server=WSRV11\WSRV17;'
+                            'Database=xpydb;'
+                            'uid=sa;pwd=rsx45831')
+
+cursor = connection.cursor()
+
+cursor.execute("SELECT * FROM XPYDB.dbo.V$_xpy_tb_objproc")
+
+results = cursor.fetchone()
+while results:
+    print(results)
+    results = cursor.fetchone()
+
+print("\\n\\nComplete.")
+
+cursor.close()
+del cursor
+connection.close()
+  </code></pre>
+
+  <h2>Saída Esperada</h2>
+  <pre>
+('obj001', 'PROC_CLIENTES', 'procedure', '2025-07-30 15:21:00', ...)
+('obj002', 'PROC_PEDIDOS', 'procedure', '2025-07-30 15:22:33', ...)
+...
+
+Complete.
+  </pre>
+</body>
+</html>

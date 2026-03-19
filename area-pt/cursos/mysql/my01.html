@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>my01.py - Conexão MySQL</title>
+  <style>
+    body {
+      background-color: yellowgreen;
+      color: black;
+      font-family: Consolas, monospace;
+      padding: 20px;
+    }
+    pre {
+      background-color: white;
+      color: black;
+      padding: 15px;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🟢 CRUD SEKECT: my01.py</h2>
+
+<pre>
+print('✅' * 18)
+print('''
+--------------------------------------------------
+# ✅ my01.py
+# ✅ Python 3.x
+# ✅ Objetivo: Conectar MySQL database polydev
+# ✅ Tabela: linguagens
+# ✅ Comando: SELECT * FROM linguagens
+# ✅ Módulo: mysql.connector
+#-------------------------------------------------''')
+print('✅' * 18)
+
+import mysql.connector
+
+# Conexão com o banco de dados
+conn = mysql.connector.connect(
+    host="localhost",
+    user="degmvp",
+    password="SUA_SENHA_AQUI",  # Substitua pela senha correta
+    database="polydev"
+)
+
+cursor = conn.cursor()
+
+# Executar SELECT
+cursor.execute("SELECT * FROM linguagens")
+
+# Obter e exibir os resultados
+resultados = cursor.fetchall()
+
+print("📋 Linguagens encontradas:")
+for linha in resultados:
+    print(linha)
+
+# Encerrar conexão
+cursor.close()
+conn.close()
+</pre>
+
+</body>
+</html>

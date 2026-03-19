@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>my04.py - Deletar Linguagem</title>
+  <style>
+    body {
+      background-color: yellowgreen;
+      color: black;
+      font-family: monospace;
+      padding: 20px;
+    }
+    pre {
+      background: white;
+      color: black;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    h1 {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>CRUD - DELETE: my04.py</h1>
+  <pre>
+print('✅' * 18)
+print('''
+--------------------------------------------------
+# ✅ my04.py
+# ✅ Python 3.x
+# ✅ Objetivo: Deletar linguagem no MySQL
+# ✅ Banco: polydev
+# ✅ Tabela: linguagens
+# ✅ Comando: DELETE FROM linguagens
+# ✅ Módulo: mysql.connector
+#-------------------------------------------------''')
+print('✅' * 18)
+
+import mysql.connector
+
+conn = mysql.connector.connect(
+    host="localhost",
+    user="degmvp",
+    password="SUA_SENHA_AQUI",
+    database="polydev"
+)
+
+cursor = conn.cursor()
+
+# Deletar linguagem com id = 1
+sql = "DELETE FROM linguagens WHERE id = %s"
+val = (1,)
+
+cursor.execute(sql, val)
+conn.commit()
+
+print(f"✅ {cursor.rowcount} registro deletado com sucesso.")
+
+cursor.close()
+conn.close()
+  </pre>
+</body>
+</html>

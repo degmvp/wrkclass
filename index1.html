@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vertical Isometric Menu</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css?family=Oswald:400,700');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Oswald', sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #434750;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .image-wrapper {
+      transform: skewY(-15deg);
+      width: 200px;
+      margin-bottom: -40px; /* sobreposição maior */
+      position: relative;
+      z-index: 1000; /* mantém a imagem acima */
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      border-radius: 5px;
+      display: block;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    ul {
+      position: relative;
+      transform: skewY(-15deg);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    ul li {
+      position: relative;
+      list-style: none;
+      width: 200px;
+      background: #3e3f46;
+      padding: 15px;
+      z-index: var(--i);
+      margin-bottom: 10px;
+      transition: 0.5s;
+    }
+
+    ul li:hover {
+      background: var(--clr);
+      transform: translateX(50px);
+    }
+
+    ul li::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -40px;
+      width: 40px;
+      height: 100%;
+      background: #2e3133;
+      transform-origin: right;
+      transform: skewY(45deg);
+      transition: 0.5s;
+    }
+
+    ul li:hover::before {
+      background: #1f5378;
+    }
+
+    ul li::after {
+      content: '';
+      position: absolute;
+      top: -40px;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: #35383e;
+      transform-origin: bottom;
+      transform: skewX(45deg);
+      transition: 0.5s;
+    }
+
+    ul li:hover::after {
+      background: #2982b9;
+    }
+
+    ul li a {
+      text-decoration: none;
+      color: #999;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: 0.5s;
+    }
+
+    ul li:hover a {
+      color: #fff;
+    }
+
+    ul li:last-child::after {
+      box-shadow: -120px 120px 20px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="image-wrapper">
+      <img src="assets/02.jpg" alt="POLYDEV">
+    </div>
+
+    <ul>
+      <li style="--i:12;--clr:#1da1f2;"><a href="polydev">Modulo 00 Python</a></li>      
+      <li style="--i:11;--clr:#1da1f2;"><a href="./area-pt/cursos/python/data-011.html">Modulo 11 Python</a></li>
+      <li style="--i:10;--clr:#1da1f2;"><a href="./area-pt/cursos/python/data-012.html">Modulo 12 Python</a></li>
+      <li style="--i:9;--clr:#8a00e6;"><a href="./area-pt/cursos/python/data-013.html">Modulo 13 Python</a></li>
+      <li style="--i:8;--clr:#c32aa3;"><a href="./area-pt/cursos/python/data-014.html">Modulo 14 Python</a></li>
+      <li style="--i:7;--clr:#0bcca8;"><a href="./area-pt/cursos/python/data-015.html">Modulo 15 Python</a></li>
+      <li style="--i:6;--clr:#cc0b2f;"><a href="./area-pt/cursos/python/data-016.html">Modulo 16 Python</a></li>
+      <li style="--i:5;--clr:#660000;"><a href="./area-pt/cursos/python/data-017.html">Modulo 17 Python</a></li>
+      <li style="--i:4;--clr:#cc800a;"><a href="./area-pt/cursos/python/data-018.html">Modulo 18 Python</a></li>
+
+    </ul>
+  </div>
+</body>
+</html>

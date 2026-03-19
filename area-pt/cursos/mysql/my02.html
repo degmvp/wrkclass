@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>my02.py - Inserir Linguagem</title>
+  <style>
+    body {
+      background-color: yellowgreen;
+      color: black;
+      font-family: monospace;
+      padding: 20px;
+    }
+    pre {
+      background: white;
+      color: black;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    h1 {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>CRUD INSERT: my02.py</h1>
+  <pre>
+print('✅' * 18)
+print('''
+--------------------------------------------------
+# ✅ my02.py
+# ✅ Python 3.x
+# ✅ Objetivo: Inserir nova linguagem no MySQL
+# ✅ Banco: polydev
+# ✅ Tabela: linguagens
+# ✅ Comando: INSERT INTO linguagens
+# ✅ Módulo: mysql.connector
+#-------------------------------------------------''')
+print('✅' * 18)
+
+import mysql.connector
+
+conn = mysql.connector.connect(
+    host="localhost",
+    user="degmvp",
+    password="SUA_SENHA_AQUI",
+    database="polydev"
+)
+
+cursor = conn.cursor()
+
+# Inserir nova linguagem
+sql = "INSERT INTO linguagens (nome, sigla, prioridade) VALUES (%s, %s, %s)"
+val = ("Rust", "rs", 2)
+
+cursor.execute(sql, val)
+conn.commit()
+
+print(f"✅ {cursor.rowcount} registro inserido com sucesso.")
+
+cursor.close()
+conn.close()
+  </pre>
+</body>
+</html>
